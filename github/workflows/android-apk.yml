@@ -1,0 +1,46 @@
+name: APK yig‘ish
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklash
+        uses: actions/checkout@v4
+
+      - name: Node.js sozlash
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Java sozlash
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK sozlash
+        uses: android-actions/setup-android@v3
+
+      - name: Bog‘liqliklarni o‘rnatish
+        run: npm install
+
+      - name: Android loyihasini yaratish
+        run: npx cap add android
+
+      - name: Web fayllarni Androidga sinxronlash
+        run: npx cap sync android
+
+      - name: Debug APK yig‘ish
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: APK saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: FLYBALL-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
