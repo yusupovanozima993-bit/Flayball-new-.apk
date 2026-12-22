@@ -1,0 +1,6 @@
+{
+  "appId": "com.flyball.master",
+  "appName": "FLYBALL",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
